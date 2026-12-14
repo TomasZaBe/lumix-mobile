@@ -1,6 +1,14 @@
+node_modules/
 .expo/
 dist/
 web-build/
+*.log
+.DS_Store
+
 # Carpetas nativas generadas por "expo prebuild" (se recrean al compilar el APK)
 android/
 ios/
+
+# Claves de Supabase: solo .env.example se versiona
+.env*
+!.env.example

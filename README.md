@@ -1,6 +1,6 @@
 # Lumix Convivencia Escolar — App Móvil (Expo SDK 58)
 
-App Android/iOS en **React Native con Expo SDK 58** para **Estudiantes** y **Apoderados** del Colegio Fénix. Es un proyecto independiente del portal web (`../lumix-web`): comparten solo la base de datos en **Supabase**.
+App Android/iOS en **React Native con Expo SDK 58** para **Estudiantes** y **Apoderados** del Colegio Fénix. Es un proyecto independiente del portal web ([lumix-web](https://github.com/TomasZaBe/lumix-web)): comparten solo la base de datos en **Supabase**.
 
 ## Qué incluye
 - **Login por RUT** (sin correo para menores) con Supabase Auth; la sesión se guarda cifrada en el dispositivo (`expo-secure-store`).
@@ -23,7 +23,7 @@ Son los mismos datos que usa el portal web (Supabase → Project Settings → AP
 ## Cómo probarla en un celular Android
 Necesitas el computador y el celular **en la misma red Wi-Fi**, y la app **Expo Go** (Play Store) en el celular.
 
-1. Solo para el chat con Lumix (Gemini), levanta el servidor en la raíz del repositorio. Alertas, semáforo y comunicados van directo a Supabase y no lo necesitan:
+1. Solo para el chat con Lumix (Gemini), levanta el servidor del repositorio general [lumix-demo](https://github.com/TomasZaBe/lumix-demo). Alertas, semáforo y comunicados van directo a Supabase y no lo necesitan:
    ```bash
    npm install
    npm run dev
@@ -41,7 +41,7 @@ La app encuentra sola el servidor del chat: usa la IP del computador que corre `
 Si Windows pregunta si permite que Node.js acceda a la red, hay que permitirlo; si no, el celular no puede conectarse.
 
 ## APK instalable (sin Expo Go)
-El APK necesita internet para Supabase (login, alertas, semáforo y comunicados). El chat con Lumix además necesita el servidor (`npm run dev` en la raíz) en un computador de la misma red Wi-Fi.
+El APK necesita internet para Supabase (login, alertas, semáforo y comunicados). El chat con Lumix además necesita el servidor (`npm run dev` en `lumix-demo`) en un computador de la misma red Wi-Fi.
 En la pantalla de login, **⚙️ Servidor → Cambiar** permite escribir la IP de ese computador y probar la conexión
 (la IP cambia según la red, así que conviene revisarla antes de cada presentación).
 
@@ -60,3 +60,12 @@ desarrollo de Expo: sirve para instalarlo directamente, no para publicarlo en Pl
 
 ## Cuentas de demostración
 La pantalla de login tiene accesos de un toque. El resto de las cuentas están en `src/services/authService.ts`.
+
+
+## Repositorios del proyecto Lumix
+
+| Repositorio | Contenido |
+|---|---|
+| [lumix-mobile](https://github.com/TomasZaBe/lumix-mobile) | App para estudiantes y apoderados (Expo / React Native) |
+| [lumix-web](https://github.com/TomasZaBe/lumix-web) | Portal para Docente, Dupla Psicosocial y Directivo (React + Vite) |
+| [lumix-demo](https://github.com/TomasZaBe/lumix-demo) | Proyecto general: base de datos (`supabase/migrations`), servidor del chat y demo de presentación |
